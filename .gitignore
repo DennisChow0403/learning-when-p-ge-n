@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# fresh runs write plain CSVs next to the shipped .csv.gz files; keep them out of git
+results/*.csv

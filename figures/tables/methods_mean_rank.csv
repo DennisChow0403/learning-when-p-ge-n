@@ -1,0 +1,10 @@
+method,mean_rank_over_144_cells
+kernel_ridge,2.72
+ridge,3.2
+elastic_net,3.65
+random_forest,4.14
+lasso,4.31
+pls,5.27
+mean,6.8
+best_subset,7.23
+min_norm_ols,7.69
