@@ -118,11 +118,13 @@ def fig_double_descent(d: pd.DataFrame, out: Path, tables: Path):
         ax.fill_between(r.gamma, r.q25.clip(lower=ylo - 5), r.q75, color=color, alpha=0.13, lw=0, zorder=1)
         y = r["median"].where(r["median"] >= ylo)
         ax.plot(r.gamma, y, color=color, marker=marker, ms=5, mec="white", mew=0.8, zorder=3)
-        for _, row in r[r["median"] < ylo].iterrows():
-            ax.plot(row.gamma, ylo + 0.035, "v", ms=10, color=color, mec="white", mew=1.2, zorder=4, clip_on=False)
-            ax.annotate(f"median {num(row['median'])} at $p$ = {int(row.p)}", (row.gamma, ylo + 0.035),
-                        xytext=(-12, 2), textcoords="offset points", fontsize=12, color=P["dark"],
-                        ha="right", va="bottom")
+        for _, row in r[r["median"] < ylo].iterrows():       # off-scale medians: marker inside the axes,
+            yy = ylo + 0.09                                   # label in the empty lower-left corner
+            ax.plot(row.gamma, yy, "v", ms=9, color=color, mec="white", mew=1.2, zorder=4)
+            ax.annotate(f"median {num(row['median'])}\nat $p$ = {int(row.p)}", xy=(row.gamma, yy),
+                        xytext=(0.45, -0.72), textcoords="data", fontsize=12, color=P["dark"],
+                        ha="right", va="center",
+                        arrowprops=dict(arrowstyle="-|>", color=P["dark"], lw=1.3, shrinkA=3, shrinkB=6))
 
     ax.text(1.05, 0.76, "interpolation\nthreshold $p = n$", ha="left", va="top", fontsize=12, color=P["gray"])
     ax.annotate(f"second minimum\nγ* = {gstar:.2f} (theory)", xy=(gstar, float(min_norm_test_r2(gstar, snr))),
