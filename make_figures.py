@@ -9,7 +9,7 @@
   fig5_stress           standard vs robust preprocessing under heavy tails, missing values and low SNR
 
 The numbers behind each figure also go to figures/tables/. Style follows
-github.com/ChenLiu-1996/figures4papers: Arial, no top/right spines, no grid, frameless
+github.com/ChenLiu-1996/figures4papers: Times New Roman, no top/right spines, no grid, frameless
 legends, bold panel letters; blue marks the recommended choice and red the failure mode.
 Figures are drawn at about twice print size.
 """
@@ -48,7 +48,7 @@ LABELS = {
 
 def apply_style():
     plt.rcParams.update({
-        "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIXGeneral", "DejaVu Serif"],
         "font.size": 15, "axes.titlesize": 15, "axes.labelsize": 15,
         "xtick.labelsize": 13, "ytick.labelsize": 13, "legend.fontsize": 13,
         "axes.linewidth": 2, "axes.spines.right": False, "axes.spines.top": False,
@@ -56,8 +56,8 @@ def apply_style():
         "xtick.direction": "out", "ytick.direction": "out",
         "lines.linewidth": 3, "lines.markersize": 8, "lines.solid_capstyle": "round",
         "legend.frameon": False, "legend.handlelength": 1.6,
-        "mathtext.fontset": "custom", "mathtext.rm": "Arial",
-        "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold",
+        "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman",
+        "mathtext.it": "Times New Roman:italic", "mathtext.bf": "Times New Roman:bold",
         "figure.facecolor": "white", "axes.facecolor": "white",
         "savefig.dpi": 300, "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none",
     })
